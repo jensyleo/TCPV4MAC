@@ -54,8 +54,8 @@ final class ClosureMenuItem: NSMenuItem {
 ///   fixed source-code order on every rebuild — undoing the user's drag
 ///   before AppKit's own autosave has a chance to stick.
 ///
-/// Bridging to a real, hand-built `NSToolbar` (exactly an internal project's approach)
-/// sidesteps both: the `NSToolbar` itself, once installed, owns its own
+/// Bridging to a real, hand-built `NSToolbar` sidesteps both: the
+/// `NSToolbar` itself, once installed, owns its own
 /// item order/visibility going forward — `setActions` below only ever
 /// refreshes existing items' dynamic state (title/enabled/image), it never
 /// rebuilds the item list itself on every call.
@@ -191,8 +191,8 @@ final class TCPV4MACToolbarController: NSObject, NSToolbarDelegate {
 
     // Only sets, never `Set<String>` iteration order, decide the actual
     // insertion sequence below — an unordered `Set` iteration here would
-    // (as found in an internal project, 2026-08-19) scramble the on-screen order
-    // randomly on every launch. And this whole method is a no-op whenever
+    // scramble the on-screen order randomly on every launch. And this whole
+    // method is a no-op whenever
     // the id *set* is unchanged (guarded above `setActions`'s per-item
     // loop) — the real protection against undoing a user's drag reorder.
     private func reconcile(previousIDs: Set<String>, newIDs: [String], toolbar: NSToolbar) {
