@@ -77,8 +77,7 @@ struct ToolbarAction: Identifiable {
 
 /// Owns the window's real `NSToolbar` and keeps it in sync with the
 /// declarative `[ToolbarAction]` list `ContentView` recomputes on every
-/// render. A single "main" region is enough here — unlike an internal project, this
-/// app has only one content view contributing toolbar items.
+/// render. A single "main" region is enough for this app.
 @MainActor
 final class TCPV4MACToolbarController: NSObject, NSToolbarDelegate {
     // `.v2` — deliberately a fresh identifier, never reused from the first
@@ -146,10 +145,8 @@ final class TCPV4MACToolbarController: NSObject, NSToolbarDelegate {
         toolbar.delegate = self
         toolbar.allowsUserCustomization = true
         toolbar.autosavesConfiguration = true
-        // Every action here carries a `systemImage` (unlike an internal project, where
-        // most items had none and `.labelOnly` was the only reliable way to
-        // get visible text) — `.default` shows icon+label, matching the
-        // original SwiftUI `.toolbar { Label(...) }` look.
+        // Every action carries a `systemImage` — `.default` displays icon+label,
+        // matching the original SwiftUI `.toolbar { Label(...) }` look.
         toolbar.displayMode = .default
         window.toolbar = toolbar
         window.toolbarStyle = .unified
