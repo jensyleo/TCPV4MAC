@@ -6,6 +6,11 @@ All notable changes to **TCPV4MAC**. Format based on
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-09-07
+
+### Added
+- **Redesigned Help window**: replaced the single alert-style Help panel with a searchable sidebar of topics (What TCPV4MAC does, Keyboard Shortcuts, Toolbar & customization, Row colors & status, Filtering and searching, Columns & the inspector, Right-click actions, Exporting connections, Run as Administrator, Settings) — covers the app end to end instead of one short summary.
+
 ## [1.3.0] — 2026-08-25
 
 ### Fixed

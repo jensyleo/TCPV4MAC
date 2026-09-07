@@ -13,6 +13,7 @@
 		460FDA6FC437A7EA986CA825 /* ProcessEnricher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3BB95ACCA7563F3B9C3D2A7 /* ProcessEnricher.swift */; };
 		49BAB159B59EBB6BCAB85C87 /* Uninstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60FA7A1AACD727C5AAAE19A /* Uninstaller.swift */; };
 		4ABE2A605494BBC27F26EFBB /* Connection+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441AA8A10199428FDD758812 /* Connection+Display.swift */; };
+		675A6468CB21DC991850DA6F /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F7061E8B99B0846DF2886D /* HelpView.swift */; };
 		6A8EAD5694FFBA060DEB0934 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63468F65DF06BB0D1DBDB618 /* AppSettings.swift */; };
 		72296C679B315E4F422C580F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D58130CE7181FC24B3E2FE /* ContentView.swift */; };
 		78DE750CA04BB9ECA716601D /* ConnectionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6F76FE85B4E0B84EF5038DE /* ConnectionFilter.swift */; };
@@ -22,6 +23,7 @@
 		954F8DB563BF57695240DDE2 /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61BDD67DFA36FEE33B870684 /* InspectorView.swift */; };
 		9A77815242CE26358AD2C810 /* ConnectionsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 590AC4CE12CB02CB5B61ECE7 /* ConnectionsViewModel.swift */; };
 		9B1B720FBB79DE213169069E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9DA45D269DF0489B26ECA3B5 /* Assets.xcassets */; };
+		A8A5E12F9CD2C72C3DE43FE3 /* HelpTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B17446040FD9111D7F9D095 /* HelpTopic.swift */; };
 		B9107F328D750C9AF4EDA8A8 /* SingleInstance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B19DC76DC8DEB8AB3255C0F /* SingleInstance.swift */; };
 		DC0A42595315E700D121198E /* TCPV4MACCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7DB936005778804551F410EE /* TCPV4MACCore */; };
 		E75EDA439872BC79E56AAAE1 /* ConnectionsTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6246612C819F0E9CAB441C42 /* ConnectionsTable.swift */; };
@@ -32,6 +34,7 @@
 
 /* Begin PBXFileReference section */
 		1AE7DCF80A1B76CD21872B52 /* TCPV4MACToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPV4MACToolbar.swift; sourceTree = "<group>"; };
+		26F7061E8B99B0846DF2886D /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		39D58130CE7181FC24B3E2FE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		441AA8A10199428FDD758812 /* Connection+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Connection+Display.swift"; sourceTree = "<group>"; };
 		4A7DA8C9F96010291C05BC02 /* ProcessDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessDetails.swift; sourceTree = "<group>"; };
@@ -43,6 +46,7 @@
 		7B19DC76DC8DEB8AB3255C0F /* SingleInstance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleInstance.swift; sourceTree = "<group>"; };
 		8760480881B268EBE018B2D9 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		91C3012932D61355CE4A11F5 /* TCPV4MACApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPV4MACApp.swift; sourceTree = "<group>"; };
+		9B17446040FD9111D7F9D095 /* HelpTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpTopic.swift; sourceTree = "<group>"; };
 		9DA45D269DF0489B26ECA3B5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BC2A00C082E16AD2B014E750 /* AdminPasswordSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminPasswordSheet.swift; sourceTree = "<group>"; };
 		C3387316461DB53A3F1EB4C6 /* TCPV4MACCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TCPV4MACCore; path = TCPV4MACCore; sourceTree = SOURCE_ROOT; };
@@ -86,6 +90,8 @@
 				590AC4CE12CB02CB5B61ECE7 /* ConnectionsViewModel.swift */,
 				39D58130CE7181FC24B3E2FE /* ContentView.swift */,
 				8760480881B268EBE018B2D9 /* DashboardView.swift */,
+				9B17446040FD9111D7F9D095 /* HelpTopic.swift */,
+				26F7061E8B99B0846DF2886D /* HelpView.swift */,
 				61BDD67DFA36FEE33B870684 /* InspectorView.swift */,
 				4A7DA8C9F96010291C05BC02 /* ProcessDetails.swift */,
 				E3BB95ACCA7563F3B9C3D2A7 /* ProcessEnricher.swift */,
@@ -219,6 +225,8 @@
 				9A77815242CE26358AD2C810 /* ConnectionsViewModel.swift in Sources */,
 				72296C679B315E4F422C580F /* ContentView.swift in Sources */,
 				38B4581E9E4E540403C08740 /* DashboardView.swift in Sources */,
+				A8A5E12F9CD2C72C3DE43FE3 /* HelpTopic.swift in Sources */,
+				675A6468CB21DC991850DA6F /* HelpView.swift in Sources */,
 				954F8DB563BF57695240DDE2 /* InspectorView.swift in Sources */,
 				2CF28771DA7F7AE1C6D94515 /* ProcessDetails.swift in Sources */,
 				460FDA6FC437A7EA986CA825 /* ProcessEnricher.swift in Sources */,
