@@ -31,3 +31,6 @@ xcuserdata/
 # Not part of this repo
 Publicar GitHub/
 ROADMAP.md
+
+# Release packaging output
+dist/

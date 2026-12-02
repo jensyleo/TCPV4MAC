@@ -33,6 +33,7 @@ struct ContentView: View {
     @State private var showAdminSheet = false
     @State private var resetToken = 0
     @State private var toolbarController = TCPV4MACToolbarController()
+    @Environment(\.openWindow) private var openWindow
     private let searchCoordinator: SearchFieldCoordinator
     @AppStorage("showInspector") private var showInspector = true
     @AppStorage(SettingsKey.appearance) private var appearance = AppAppearance.system.rawValue
@@ -107,7 +108,8 @@ struct ContentView: View {
             DashboardView(model: model)
             Divider()
             ConnectionsTable(model: model, rows: rows, selection: $selection,
-                             resetToken: resetToken, showIcons: showProcessIcons)
+                             resetToken: resetToken, showIcons: showProcessIcons,
+                             hostnameRevision: model.hostnameRevision)
                 .overlay { emptyState }
             Divider()
             statusBar
@@ -186,6 +188,8 @@ struct ContentView: View {
                           help: "Clear search and filters", kind: .button { clearFiltersAndSearch() }),
             ToolbarAction(id: "export", title: "Export", systemImage: "square.and.arrow.up",
                           help: "Export all connections to CSV", kind: .button { exportCSV() }),
+            ToolbarAction(id: "events", title: "Events", systemImage: "list.bullet.rectangle",
+                          help: "Show the connection event log", kind: .button { openWindow(id: "events") }),
             ToolbarAction(id: "legend", title: "Legend", systemImage: "paintpalette",
                           help: "Color legend", kind: .button { showLegend.toggle() }),
             ToolbarAction(id: "more", title: "More", systemImage: "ellipsis.circle",
@@ -240,7 +244,7 @@ struct ContentView: View {
             })
         }
         menu.addItem(.separator())
-        menu.addItem(ClosureMenuItem(title: "Show All Columns", isEnabled: !model.hiddenColumns.isEmpty) {
+        menu.addItem(ClosureMenuItem(title: "Show All Columns", isEnabled: model.hasHiddenColumns) {
             model.showAllColumns()
         })
         menu.addItem(ClosureMenuItem(title: "Restore Default View") {

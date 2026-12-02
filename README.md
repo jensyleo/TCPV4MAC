@@ -25,15 +25,28 @@ the real, live UI.*
 
 ## Status
 
-✅ **v1.0 — complete.** A focused, lightweight utility. Deeper analytics (history,
+✅ **Stable.** A focused, lightweight utility. Deeper analytics (persistent history,
 statistics, charts) are intentionally out of scope — those would be a separate,
 heavier app.
 
 | Component | State |
 |---|---|
-| `TCPV4MACCore` — data engine (models, provider, parser, diff, repository) | ✅ 29 unit tests green |
-| SwiftUI + AppKit app (NSTableView, inspector, toolbar, dashboard, filters, colors) | ✅ Done |
-| Context menu, CSV/JSON copy & export, admin mode, settings, uninstaller | ✅ Done |
+| `TCPV4MACCore` — data engine (models, provider, parser, diff, repository, event log, DNS, whois) | ✅ 76 unit tests green |
+| SwiftUI + AppKit app (NSTableView, inspector, customizable toolbar, dashboard, filters, colors, event log, Help) | ✅ Done |
+| Context menu, CSV/JSON copy & export, whois, admin mode, settings, uninstaller | ✅ Done |
+
+## Install
+
+Download the latest `.dmg` (or `.zip`) from the
+[Releases](https://github.com/jensyleo/TCPV4MAC/releases) page, open the `.dmg`, and drag
+**TCPV4MAC** to **Applications**.
+
+The app is ad-hoc signed but **not notarized**, so macOS blocks the first launch. Open
+**System Settings → Privacy & Security** and click **Open Anyway**, or clear the quarantine flag:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/TCPV4MAC.app
+```
 
 ## Features
 
@@ -41,12 +54,17 @@ heavier app.
 - Near real-time auto-refresh (configurable 500 ms – 10 s).
 - Highlight **new / modified / removed** connections (green / amber / red), plus
   persistent color cues for unsigned, listening, loopback, and root processes.
+- **Connection event log** (⌘⌥L): an in-memory history of connections that appeared,
+  changed state, or closed — filterable, searchable, exportable to CSV.
 - Single search box across process, PID, IP, port, bundle id, executable, user, state.
 - Filters: TCP/UDP, IPv4/IPv6, listening, established, loopback, etc.
 - Inspector panel with full process detail.
+- **Remote hostnames** (opt-in reverse DNS, off by default) and a **whois** lookup for any remote
+  address from the right-click menu.
+- Customizable toolbar: ⌘-drag to reorder, right-click → Customize Toolbar…
 - Export all connections to a CSV file; copy selected rows as CSV or JSON to
   the clipboard from the context menu.
-- Designed for future expansion: history (SQLite), stats, alerts, GeoIP, threat intel.
+- Built-in searchable Help window.
 
 ## Architecture
 
@@ -58,20 +76,33 @@ heavier app.
   future backends (nettop, libproc, sysctl, Network.framework, Endpoint
   Security) drop in without touching the UI.
 
-The data engine lives in its own headless Swift package so parsing and diffing
-are unit-tested independently of any UI:
+The data engine lives in its own headless Swift package (`TCPV4MACCore`) that
+cannot import SwiftUI or AppKit, so parsing, diffing, and the other logic are
+unit-tested independently of any UI:
 
 ```
 TCPV4MAC/
-  TCPV4MACCore/          Swift package — no UI (see TCPV4MACCore/README.md)
-    Sources/TCPV4MACCore/  Models · Providers · Parsers · DiffEngine · Repository
-    Sources/tcpv4mac-cli/  Headless smoke tool
-    Tests/                XCTest: parser · diff · repository · refresh engine
-  App/Sources/          SwiftUI app (App, ConnectionsViewModel, ContentView)
-  project.yml           XcodeGen spec (source of truth for the .xcodeproj)
-  TCPV4MAC.xcodeproj    Generated project (committed for convenience)
-  README / LICENSE
+  TCPV4MACCore/           Swift package — no UI
+    Sources/TCPV4MACCore/   Models · Providers · Parsers · DiffEngine · Repository · Support
+    Sources/tcpv4mac-cli/   Headless smoke tool
+    Tests/                  XCTest suite (76 tests)
+  App/Sources/            SwiftUI + AppKit app
+  Scripts/                package-release.sh (builds the .dmg and .zip) · uninstall.sh · make-appicon.sh
+  project.yml             XcodeGen spec (source of truth for the .xcodeproj)
+  TCPV4MAC.xcodeproj      Generated project (committed for convenience)
 ```
+
+Design decisions worth knowing:
+
+- **`lsof -F` (field mode), not columns.** Column output truncates the process
+  name to ~9 characters and is fragile with spaces; field mode emits one
+  `<key><value>` token per line with full names.
+- **Stable identity in `Connection`.** A random `UUID` per fetch would make every
+  connection look "new" each second and break the diff; identity is derived from
+  `pid.fd.proto.local->remote`.
+- **`Connection` is AppKit-free.** The process icon lives in the app layer.
+- **Future backends** (`nettop`, `libproc`, `sysctl`, `Network.framework`, Endpoint
+  Security) drop in behind `ConnectionProvider` without touching the UI.
 
 ### Why not sandboxed
 
@@ -85,7 +116,7 @@ Core (headless, no Xcode needed):
 
 ```bash
 cd TCPV4MACCore
-swift test             # 29 tests: parser · diff · repository · refresh engine
+swift test             # 76 tests: parser · diff · repository · refresh engine · CSV · DNS · whois · event log
 swift run tcpv4mac-cli  # dump live connections from the terminal
 ```
 
@@ -99,7 +130,11 @@ xcodebuild -project TCPV4MAC.xcodeproj -scheme TCPV4MAC -configuration Debug bui
 # or just open TCPV4MAC.xcodeproj in Xcode and Run.
 ```
 
-> **v1.0** — the full app.
+Release packages (`dist/TCPV4MAC-v<version>.dmg` and `.zip`, built and verified):
+
+```bash
+Scripts/package-release.sh
+```
 
 ## Uninstall
 
@@ -111,11 +146,13 @@ items or launch agents are created, so nothing else is left behind.
 
 ## Roadmap
 
-- **Phase 1 (MVP, done):** live list, auto-refresh, search, filters, inspector,
-  process icons, CSV/JSON export, context menu (including kill process).
-- **Phase 2:** history, statistics, charts, alerts, DNS resolution, whois.
-- **Phase 3:** GeoIP, ASN, threat intelligence (VirusTotal / AbuseIPDB / Shodan).
-- **Phase 4:** Endpoint Security integration, bandwidth monitor, close individual connections.
+- **Done:** live list, auto-refresh, search, filters, inspector, process icons, CSV/JSON
+  export, context menu (including kill process), customizable toolbar, event log,
+  reverse DNS, whois.
+- **Next:** persistent history, statistics, charts, alerts.
+- **Later:** GeoIP, ASN, threat intelligence (VirusTotal / AbuseIPDB / Shodan).
+- **Later:** Endpoint Security integration and a bandwidth monitor. Closing a single
+  connection is not planned for now: macOS offers no direct way to do it.
 
 ## Credits & inspiration
 
